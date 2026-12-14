@@ -1,0 +1,31 @@
+workflows:
+  carmirror-ios:
+    name: CarMirror iOS
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+
+    environment:
+      xcode: latest
+
+    scripts:
+      - name: Compilar CarMirror
+        script: |
+          xcodebuild \
+            -project CarMirror.xcodeproj \
+            -scheme CarMirror \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            ARCHS=arm64 build
+
+      - name: Criar IPA
+        script: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/CarMirror.app Payload/
+          zip -qr CarMirror.ipa Payload
+
+    artifacts:
+      - CarMirror.ipa
