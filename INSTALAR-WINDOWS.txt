@@ -1,0 +1,39 @@
+CARMIRROR 2.0 — COMPILAR E INSTALAR SEM MAC
+
+Este pacote contém o projeto iOS e uma configuração GitHub Actions que
+compila um IPA sem assinatura. Não contém um IPA pronto. A compilação ainda
+não foi executada. Não introduzas a tua conta Apple no GitHub.
+
+1. Extrai este ZIP no Windows.
+2. Cria um repositório em https://github.com/new (por exemplo CarMirror).
+   Escolhe privado para manter o código privado; confirma que tens quota
+   gratuita disponível e um limite de gastos antes de correr o workflow.
+   Repositórios públicos têm runners standard gratuitos, mas qualquer
+   pessoa poderá ver o código e os ficheiros. Só escolhe público se aceitares.
+   Inicializa com README.
+3. Na página Code, Add file > Upload files. Arrasta o conteúdo da pasta
+   extraída, incluindo CarMirror, CarMirror.xcodeproj e .github, não o ZIP.
+   Confirma os ficheiros na lista e faz Commit changes.
+   Se .github não for carregado, escolhe Add file > Create new file, escreve
+   .github/workflows/build-ipa.yml e cola o conteúdo desse ficheiro extraído.
+4. Abre Actions > Compilar CarMirror IPA > Run workflow > Run workflow.
+5. Se o processo ficar verde, abre o resultado e descarrega CarMirror-IPA
+   em Artifacts. Extrai o ZIP recebido para obter CarMirror.ipa.
+   Se falhar, abre a etapa com erro e copia o respetivo log (sem dados pessoais).
+6. Instala AltStore Classic seguindo as instruções oficiais:
+   https://altstore.io/
+   https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows
+   Instala os componentes Apple indicados na documentação. Liga o iPhone
+   por USB ao Windows, desbloqueia-o e aceita confiar no computador.
+   Usa o AltServer para instalar AltStore no iPhone. Segue as indicações
+   de confiança no perfil e Modo de programador, se solicitado.
+   Alternativa: Sideloadly em https://sideloadly.io/ (assinatura local).
+7. Copia o CarMirror.ipa para a app Ficheiros do iPhone. Abre AltStore,
+   My Apps, + e seleciona o IPA. Faz a autenticação local quando pedida.
+   A assinatura gratuita tem validade de sete dias; usa a renovação AltStore.
+
+IMPORTANTE: esta app não é um browser nativo CarPlay. O browser abre no
+telefone. Os vídeos podem usar AirPlay de vídeo em veículos compatíveis,
+com o carro estacionado. CarPlay sem fios não prova essa compatibilidade.
+Nenhuma autorização especial CarPlay está incluída. Netflix pode bloquear
+reprodução ou saída externa. Não foram efetuados testes no iPhone ou carro.
